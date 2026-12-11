@@ -77,6 +77,7 @@ class Keysight33250A(ProcessSetpointInterface):
         self.log.info('Closed connection to AWG')
     def set_setpoint(self, channel, value):
         self.write(f"APPL:DC DEF, DEF, {value}")
+        self.write(f"DISP:TEXT 'Qudi | {round(value, 3)}V'")
         self._last_value = value
     def get_setpoint(self, channel):
         return self._last_value
