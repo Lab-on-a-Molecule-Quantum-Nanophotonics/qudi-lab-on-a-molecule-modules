@@ -159,24 +159,24 @@ class ScanningExcitationLogic(LogicBase):
         return self._scanner().scan_running
 
     @property
-    def spectrum(self) -> npt.NDArray[np.float64]:
+    def spectrum(self) -> npt.NDArray[np.float64] | None:
         """Get the current spectrum, accounting for the current `display_channel_column_number`."""
         with self._lock:
             if self._spectrum[self._display_channel_column_number] is None:
                 return None
             return np.copy(self._spectrum[self._display_channel_column_number])
 
-    def get_spectrum_at_x(self, x:float, step_num:int=0) -> np.float64:
+    def get_spectrum_at_x(self, x:float, step_num:int=0) -> float:
         """
         Get the value of the current spectrum at frequency `x`, for step number `step_num`.
         """
         if self.frequency is None or self.spectrum is None:
-            return -1
+            return np.nan
         roi = self.step_number==step_num
         return np.interp(x, self.frequency[roi], self.spectrum[roi])
 
     @property
-    def frequency(self) -> npt.NDArray[np.float64]:
+    def frequency(self) -> npt.NDArray[np.float64] | None:
         """Get the current frequency array."""
         with self._lock:
             if self._spectrum[self._scanner().data_format.frequency_column_number] is None:
@@ -184,7 +184,7 @@ class ScanningExcitationLogic(LogicBase):
             return np.copy(self._spectrum[self._scanner().data_format.frequency_column_number])
 
     @property
-    def step_number(self) -> npt.NDArray[np.float64]:
+    def step_number(self) -> npt.NDArray[np.float64] | None:
         """Get the current step number array."""
         with self._lock:
             if self._spectrum[self._scanner().data_format.step_number_column_number] is None:
@@ -192,7 +192,7 @@ class ScanningExcitationLogic(LogicBase):
             return np.copy(self._spectrum[self._scanner().data_format.step_number_column_number])
 
     @property
-    def time(self) -> npt.NDArray[np.float64]:
+    def time(self) -> npt.NDArray[np.float64] | None:
         """Get the current step time array."""
         with self._lock:
             if self._spectrum[self._scanner().data_format.time_column_number] is None:
