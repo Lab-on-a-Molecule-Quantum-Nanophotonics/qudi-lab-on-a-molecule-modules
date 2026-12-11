@@ -228,7 +228,7 @@ class ScanningExcitationGui(GuiBase):
         frequency = self._excitation_logic().frequency
         spectrum = self._excitation_logic().spectrum
         step_numbers = self._excitation_logic().step_number
-        if frequency is None or spectrum is None:
+        if frequency is None or spectrum is None or step_numbers is None:
             return
         l = min(len(frequency), len(spectrum), len(step_numbers))
         frequency = frequency[:l]
