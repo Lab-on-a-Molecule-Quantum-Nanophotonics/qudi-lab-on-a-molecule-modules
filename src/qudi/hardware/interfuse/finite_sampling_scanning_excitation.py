@@ -125,7 +125,7 @@ class FiniteSamplingScanningExcitationInterfuse(
         """Initialisation performed during activation of the module."""
         variables = [
             ExcitationScanControlVariable(
-                "Conversion factor", (0.0, 1e11), float, "Hz/V"
+                "Conversion factor", (0.0, 1e13), float, "Hz/V"
             ),
             ExcitationScanControlVariable(
                 "Minimum tension",
